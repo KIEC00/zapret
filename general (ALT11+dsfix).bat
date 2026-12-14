@@ -67,6 +67,14 @@ start "zapret: %~n0" /min "%BIN%winws2.exe" --wf-tcp-out=80,443,2053,2083,2087,2
 --lua-desync=multisplit:pos=sld,sld+3,endhost-1:seqovl=600:seqovl_pattern=tls_google3:ip_id=zero ^
 --new ^
 
+--name="Discord TLS" ^
+--filter-tcp=443 ^
+--hostlist-domains=discord.com,discord.gg,discordapp.com,discordapp.net,discord.media,discordcdn.com ^
+--payload=tls_client_hello ^
+--lua-desync=fake:blob=tls_google:tcp_ts=-600000:repeats=8 ^
+--lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google ^
+--new ^
+
 --name="Domain TLS" ^
 --filter-tcp=80,443 ^
 --hostlist="%LISTS%list-general.txt"         --hostlist="%LISTS%list-general-user.txt" ^
